@@ -1,0 +1,2 @@
+Lab3 file editor test.
+This line was read from sample.txt.

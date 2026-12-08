@@ -1,0 +1,15 @@
+thread_demo
+bounded_buffer
+alternate
+tcp_echo
+chat
+http_server
+cgi_echo
+gui_demo
+editor
+edited.txt
+logs/
+__pycache__/
+team/messenger_server
+team/messenger_client
+received-*/
