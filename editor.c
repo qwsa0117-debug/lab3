@@ -136,8 +136,9 @@ static void on_save(GtkButton *button, gpointer data)
         on_save_as(button, data);
 }
 
-static void capture(GtkWidget *window)
+static gboolean capture(gpointer data)
 {
+    GtkWidget *window = GTK_WIDGET(data);
     const char *path = g_getenv("LAB3_CAPTURE");
     if (path) {
         GdkWindow *surface = gtk_widget_get_window(window);
@@ -154,6 +155,7 @@ static void capture(GtkWidget *window)
             g_object_unref(image);
         }
     }
+    return G_SOURCE_REMOVE;
 }
 
 static gboolean demo(gpointer data)
@@ -163,10 +165,10 @@ static gboolean demo(gpointer data)
         GtkTextIter end;
         gtk_text_buffer_get_end_iter(e->buffer, &end);
         gtk_text_buffer_insert(e->buffer, &end, "Edited in Lab3 GTK editor.\n", -1);
-        if (save_file(e, "edited.txt"))
+        if (save_file(e, "edited.txt")) {
             g_print("Opened sample.txt, appended text, saved edited.txt\n");
-        while (gtk_events_pending()) gtk_main_iteration();
-        capture(e->window);
+            g_timeout_add(250, capture, e->window);
+        }
     }
     return G_SOURCE_REMOVE;
 }
