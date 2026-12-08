@@ -27,7 +27,7 @@ def stop(p):
         p.terminate()
     p.communicate(timeout=10)
 
-journal("00_env", "$ cat /etc/alpine-release", run("cat", "/etc/alpine-release"),
+journal("00_env", "$ cat /etc/os-release", run("cat", "/etc/os-release"),
         "$ gcc --version | head -1", run("gcc","--version").splitlines()[0],
         "$ make core", run("make","core"))
 for name, exe in [("02_thread","thread_demo"),("03_buffer","bounded_buffer"),
